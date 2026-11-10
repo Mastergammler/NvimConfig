@@ -1,4 +1,4 @@
-local COMPILE_WIN_NAME = "*compilation*"
+local COMPILE_WIN_NAME = "<< compilation >>"
 
 vim.keymap.set("n", "<leader>cc", function()
     local winid = vim.fn.bufwinid(COMPILE_WIN_NAME)
@@ -17,4 +17,5 @@ vim.keymap.set("n", "<leader>cc", function()
     vim.cmd("NextError")
 end, { desc = "Run via compile mode", noremap = true })
 
-vim.keymap.set("n", "<leader>nn", function() vim.cmd("NextError") end, { desc = "Jump to next compile error" })
+vim.keymap.set("n", "<leader>nn", function() vim.cmd("NextError") end,
+    { desc = "Jump to next compile error" })

@@ -58,20 +58,33 @@ return {
             { "m00qek/baleia.nvim", tag = "v1.3.0" },
         },
         config = function()
-            ---@type CompileModeOpts
+            local COMPILE_WIN_NAME = "<< compilation >>"
             vim.g.compile_mode = {
                 -- if you use something like `nvim-cmp` or `blink.cmp` for completion,
                 -- set this to fix tab completion in command mode:
                 input_word_completion = true,
-                buffer_name = "*compilation*",
+                buffer_name = COMPILE_WIN_NAME,
                 -- to add ANSI escape code support, add:
                 baleia_setup = true,
 
                 -- to make `:Compile` replace special characters (e.g. `%`) in
                 -- the command (and behave more like `:!`), add:
                 bang_expansion = true,
+                use_circular_error_navigation = true,
 
-                use_circular_error_navigation = true
+                default_command = {
+                    rust = "cargo build",
+                    cpp = "make build",
+                    c = "make build"
+                },
+                error_regexp_table = {
+                    rustc = {
+                        regex = [[^\s*-->\s*\([^:]\+\):\(\d\+\):\(\d\+\)]],
+                        filename = 1,
+                        row = 2,
+                        col = 3,
+                    },
+                }
             }
         end
     },
