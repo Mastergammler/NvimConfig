@@ -11,3 +11,5 @@ vim.api.nvim_create_autocmd({ "BufEnter", "TextChanged", "TextChangedP", "TextCh
         end, 100)
     end
 })
+
+

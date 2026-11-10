@@ -79,6 +79,8 @@ local function env_file_name()
 end
 
 local function run()
+    print("Running hurl file ... (check for pw prompt)")
+
     local envInfo = env_file_name()
 
     local fileExt = fs.cur_file_ext()
@@ -144,12 +146,6 @@ local function run()
         vim.notify("Run hurl requested, but " .. filePath .. " is not a hurl file!", vim.log.levels.WARN)
     end
 end
-
-vim.keymap.set("n", "<leader>gc", function()
-    vim.cmd("w")
-    run()
-end, { desc = "go command!!!! - runs a test function somewhere" });
-
 
 return {
     run_cur_hurl = run
