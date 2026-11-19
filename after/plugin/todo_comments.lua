@@ -15,6 +15,7 @@
 -- ✔ do this other thing
 -- ✔ do tihs third thing
 -- DISHONEST: blablabla
+-- CLEANUP:
 
 -- OPT: do something else
 require("todo-comments").setup({
@@ -23,7 +24,8 @@ require("todo-comments").setup({
         DECISION = { icon = "", color = "dec" },
         OPT = { icon = "", color = "opt" },
         TASKLIST = { icon = "✔", color = "tasks" },
-        DISHONEST = { color = "dish" }
+        DISHONEST = { color = "dish" },
+        CLEANUP = { color = "clean" }
     },
     colors = {
         stfo = { "@keyword", "#cccccc" },
@@ -31,5 +33,6 @@ require("todo-comments").setup({
         opt = { "@label" },
         tasks = { "#75a3a3" },
         dish = { "@markup.list.unchecked.markdown" }, -- light red
+        clean = { "@Constant" },                      -- light red
     }
 });
