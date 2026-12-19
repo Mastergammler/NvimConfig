@@ -18,7 +18,7 @@ local function search_file(dir, fileName)
 end
 
 local function find_file_uptree(fileName)
-    local filePath = vim.expand("%:p")
+    local filePath = vim.fn.expand("%:p")
     local startDir = get_parent_dir(filePath)
     local workspaceDir = vim.fn.getcwd()
 
